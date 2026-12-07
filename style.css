@@ -1557,3 +1557,80 @@ body, .brand-badge, .stat-number, .footer-brand, .p-badge, .logo-main, .logo-sub
     background-clip: padding-box;
 }
 .sub-services-grid::-webkit-scrollbar-thumb:hover { background: var(--normal-light-blue); background-clip: padding-box; }
+
+
+/* ===== Hero (concept G): closed MacBook on a glowing podium; the hand taps the logo ===== */
+.hero-section .hero-scene { width: 100%; }
+.hs { position: relative; width: 100%; aspect-ratio: 840 / 740; direction: ltr; isolation: isolate; cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
+.hs > * { position: absolute; pointer-events: none; }
+.hs img { display: block; width: 100%; height: auto; }
+.hs-glow { inset: 0 -4% -6% -4%; background: radial-gradient(closest-side at 48% 62%, rgba(43,143,224,.55), rgba(30,100,170,.2) 58%, transparent 80%); z-index: 0; }
+.hs-pod { left: 2.38%; top: 72.97%; width: 95.2%; height: 22.97%; border-radius: 50%; background: linear-gradient(180deg, #1a3558, #0b1830); border: 2px solid rgba(127,192,255,.6); box-shadow: 0 0 60px rgba(43,143,224,.45); z-index: 1; }
+.hs-pod2 { left: 8.33%; top: 70.95%; width: 83.3%; height: 17.57%; border-radius: 50%; border: 1px dashed rgba(127,192,255,.5); background: radial-gradient(ellipse, rgba(77,163,240,.28), transparent 70%); z-index: 1; }
+.hs-rig { left: 13.1%; top: 31.08%; width: 76.19%; aspect-ratio: 900 / 480; z-index: 3; }
+.hs-mb { position: absolute; left: 0; top: 0; filter: drop-shadow(0 30px 34px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(43,143,224,.3)); }
+.hs-mark { position: absolute; left: 42.62%; top: 38.4%; width: 20%; aspect-ratio: 1; margin: -10% 0 0 -10%; border-radius: 50%; background: radial-gradient(circle, rgba(110,190,255,.9), rgba(43,143,224,.28) 42%, transparent 68%); mix-blend-mode: screen; opacity: .22; animation: hsMarkPulse 3.4s ease-in-out infinite alternate; }
+.hs-item { z-index: 4; }
+.hs-item img { filter: drop-shadow(0 22px 26px rgba(0,0,0,.55)) drop-shadow(0 0 20px rgba(43,143,224,.3)); animation: hsFloat var(--fd, 6.5s) ease-in-out var(--fdl, 0s) infinite alternate; }
+.hs-lights { left: 0; top: 27%; width: 28.57%; z-index: 2; --fd: 7s; }
+.hs-camera { left: 8.33%; top: 62.2%; width: 26.2%; --fd: 7.5s; --fdl: -2s; z-index: 5; }
+.hs-camera img { rotate: -7deg; }
+.hs-drone { left: 59.5%; top: 4.05%; width: 33.3%; --fd: 5.2s; --fdl: -3s; }
+.hs-drone img { rotate: -5deg; animation-name: hsFloatDrone; }
+.hs-osmo { left: 80.95%; top: 62.2%; width: 10.7%; --fd: 5.8s; --fdl: -1s; z-index: 5; }
+.hs-osmo img { rotate: 6deg; }
+.hs-led { position: absolute; left: 58%; top: 2%; width: 42%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255,184,70,.6), rgba(255,150,40,.22) 45%, transparent 70%); mix-blend-mode: screen; animation: hsLed 3.2s ease-in-out infinite alternate; }
+.hs-hand { left: 40.16%; top: 37.2%; width: 36%; z-index: 7; opacity: 0; transform-origin: 6.8% 4%; -webkit-mask-image: linear-gradient(90deg, #000 50%, transparent 74%); mask-image: linear-gradient(90deg, #000 50%, transparent 74%); position: absolute; }
+.hs-hand img { filter: drop-shadow(0 10px 12px rgba(0,25,70,.7)) drop-shadow(0 0 14px rgba(170,215,255,.6)); }
+.hs-ripple { position: absolute; left: 42.62%; top: 38.4%; width: 16%; aspect-ratio: 1; margin: -8% 0 0 -8%; border-radius: 50%; border: 2px solid rgba(175,220,255,.95); box-shadow: 0 0 20px rgba(120,190,255,.7); opacity: 0; }
+.hs-flash { position: absolute; left: 42.62%; top: 38.4%; width: 240%; aspect-ratio: 1; margin: -120% 0 0 -120%; border-radius: 50%; background: radial-gradient(circle, rgba(215,236,255,.8) 0, rgba(80,160,235,.34) 16%, transparent 44%); opacity: 0; mix-blend-mode: screen; }
+
+.hs-pre .hs-item { opacity: 0; }
+.hs-pre .hs-mb { filter: brightness(.4) saturate(.6) drop-shadow(0 30px 34px rgba(0,0,0,.6)); }
+.hs-pre .hs-glow { opacity: 0; }
+.hs-pre .hs-pod, .hs-pre .hs-pod2 { opacity: .3; }
+.hs-pre .hs-mark { opacity: 0; animation: none; }
+
+.hs-play .hs-mb { animation: hsLap 1.1s ease-out 1.72s both; }
+.hs-play .hs-mark { animation: hsMark 1.3s ease-out 1.72s both, hsMarkPulse 3.4s ease-in-out 3.2s infinite alternate; }
+.hs-play .hs-glow { animation: hsGlow 1.3s ease-out 1.72s both; }
+.hs-play .hs-pod, .hs-play .hs-pod2 { animation: hsFade 1.2s ease-out 1.72s both; }
+.hs-play .hs-item { animation: hsIn 1.25s cubic-bezier(.2,.9,.25,1.08) var(--d) both; }
+.hs-play .hs-flash { animation: hsFlash 1.3s ease-out 1.7s both; }
+.hs-play .hs-hand, .hs-tap .hs-hand { animation: hsHand 4.3s both; }
+.hs-play .hs-ripple, .hs-tap .hs-ripple { animation: hsRipple 1.1s cubic-bezier(.2,.7,.3,1) 1.52s both; }
+.hs-play .hs-ripple-2, .hs-tap .hs-ripple-2 { animation-delay: 1.72s; }
+.hs-tap:not(.hs-play) .hs-flash { animation: hsFlashSoft 1.2s ease-out 1.7s both; }
+.hs-tap:not(.hs-play) .hs-mark { animation: hsMarkTap 1.4s ease-out 1.7s both, hsMarkPulse 3.4s ease-in-out 3.2s infinite alternate; }
+@keyframes hsHand {
+  0% { opacity: 0; transform: translate(34%, 26%) rotate(6deg); animation-timing-function: cubic-bezier(.3,.1,.2,1); }
+  10% { opacity: 1; }
+  36% { opacity: 1; transform: translate(0,0) rotate(0); animation-timing-function: ease-in-out; }
+  41% { transform: translate(-3%, -1.4%) scale(.972); animation-timing-function: ease-out; }
+  49% { transform: translate(0,0) scale(1); }
+  64% { opacity: 1; transform: translate(0,0); animation-timing-function: cubic-bezier(.5,0,.8,.4); }
+  100% { opacity: 0; transform: translate(38%, 28%) rotate(6deg); }
+}
+@keyframes hsLap { from { filter: brightness(.4) saturate(.6) drop-shadow(0 30px 34px rgba(0,0,0,.6)); } to { filter: brightness(1) saturate(1) drop-shadow(0 30px 34px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(43,143,224,.3)); } }
+@keyframes hsMark { 0% { opacity: 0; transform: scale(.4); } 30% { opacity: 1; transform: scale(1.5); } 100% { opacity: .5; transform: scale(1); } }
+@keyframes hsMarkTap { 0% { opacity: .3; transform: scale(1); } 30% { opacity: 1; transform: scale(1.5); } 100% { opacity: .5; transform: scale(1); } }
+@keyframes hsMarkPulse { from { opacity: .4; } to { opacity: .7; } }
+@keyframes hsGlow { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes hsFade { from { opacity: .3; } to { opacity: 1; } }
+@keyframes hsIn { from { opacity: 0; transform: translate(var(--fx), var(--fy)) scale(.6) rotate(var(--fr)); filter: blur(12px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes hsRipple { from { opacity: 1; transform: scale(.12); } to { opacity: 0; transform: scale(1.5); } }
+@keyframes hsFlash { 0% { opacity: 0; transform: scale(.05); } 22% { opacity: 1; } 100% { opacity: 0; transform: scale(1); } }
+@keyframes hsFlashSoft { 0% { opacity: 0; transform: scale(.05); } 22% { opacity: .55; } 100% { opacity: 0; transform: scale(.7); } }
+@keyframes hsFloat { from { transform: translateY(0); } to { transform: translateY(-11px); } }
+@keyframes hsFloatDrone { from { transform: translate(0,0) rotate(0); } to { transform: translate(-8px,-16px) rotate(2.4deg); } }
+@keyframes hsLed { from { opacity: .55; } to { opacity: 1; } }
+
+.hero-section.hs-dim .hero-text { opacity: .26; filter: brightness(.55); }
+.hero-section .hero-text { transition: opacity 1s ease, filter 1s ease; }
+.hero-section.hs-dim.hs-lit .hero-text { opacity: 1; filter: none; }
+.hs-wave { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.hs-wave i { position: absolute; left: var(--fx, 50%); top: var(--fy, 50%); width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: radial-gradient(circle, rgba(165,213,255,.55), rgba(43,143,224,.22) 40%, transparent 70%); opacity: 0; }
+.hero-section.hs-waving .hs-wave i { animation: hsWave 1.7s cubic-bezier(.2,.6,.3,1) both; }
+@keyframes hsWave { 0% { opacity: .95; transform: scale(1); } 100% { opacity: 0; transform: scale(110); } }
+@media (max-width: 860px) { .hs { max-width: 560px; margin-inline: auto; } }
+@media (prefers-reduced-motion: reduce) { .hs *, .hs-wave i { animation: none !important; } .hs-hand { display: none; } .hero-section.hs-dim .hero-text { opacity: 1; filter: none; } }

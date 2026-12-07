@@ -1179,3 +1179,43 @@ function addPendingReview(r) {
         el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toTop(); } });
     });
 })();
+
+
+/* Hero: the hand taps the logo -> the hero lights up; the hand returns every minute */
+(function () {
+    const scene = document.getElementById('heroScene'), hero = document.getElementById('heroSection');
+    if (!scene || !hero) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const side = window.matchMedia('(min-width: 861px)').matches;
+    let busy = false, inView = false, first = true;
+    function setFinger() {
+        const hr = hero.getBoundingClientRect(), r = scene.getBoundingClientRect();
+        hero.style.setProperty('--fx', (r.left - hr.left + r.width * (0.131 + 0.7619 * 0.4262)) + 'px');
+        hero.style.setProperty('--fy', (r.top - hr.top + r.height * (0.3108 + 0.4612 * 0.384)) + 'px');
+    }
+    function wave() { hero.classList.remove('hs-waving'); void hero.offsetWidth; hero.classList.add('hs-waving'); }
+    function run(full) {
+        if (busy) return; busy = true;
+        setFinger();
+        scene.classList.remove('hs-play', 'hs-tap');
+        if (full) {
+            if (side) { hero.classList.remove('hs-lit'); hero.classList.add('hs-dim'); }
+            scene.classList.add('hs-pre'); void scene.offsetWidth;
+            scene.classList.add('hs-play');
+            setTimeout(function () { if (side) hero.classList.add('hs-lit'); wave(); }, 1720);
+            setTimeout(function () { scene.classList.remove('hs-pre'); }, 4400);
+        } else {
+            void scene.offsetWidth; scene.classList.add('hs-tap');
+            setTimeout(wave, 1720);
+        }
+        setTimeout(function () { busy = false; }, 4400);
+    }
+    scene.classList.add('hs-pre'); if (side) hero.classList.add('hs-dim');
+    function start() { if (first) { first = false; run(true); } }
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { es.forEach(function (e) { inView = e.isIntersecting; if (inView) start(); }); }, { threshold: 0.3 }).observe(scene);
+    } else { start(); inView = true; }
+    scene.addEventListener('click', function () { run(false); });
+    scene.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); run(false); } });
+    setInterval(function () { if (!first && inView && document.visibilityState === 'visible') run(false); }, 60000);
+})();
