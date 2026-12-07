@@ -1,4 +1,0 @@
-ملفات موقع نورمال — ارفعها كلها إلى المستودع على GitHub (استبدل الموجود):
-index.html  style.css  script.js  works.js  privacy.html
-المجلدات: images/ و videos/ (ارفعها بنفس الأسماء، الفيديوهات الجديدة تبدأ بـ work-)
-لإضافة فيديو جديد لاحقاً: ضعه في videos/ ثم أضف سطره في works.js (portfolioData) وفي showcaseData.
