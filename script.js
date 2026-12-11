@@ -1,7 +1,3 @@
-// ==========================================
-// صور تصورية (Concept) — SVG نصي عادي (بدون Base64) لسهولة النسخ
-// استبدل مفتاح svg في portfolioData بـ img ومسار صورة حقيقية متى جهزت مشاريعكم
-// ==========================================
 const CONCEPT_SVGS = {
   office1: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
   <defs>
@@ -280,8 +276,6 @@ const CONCEPT_SVGS = {
   <text transform="rotate(-3 215 530)" x="135" y="540" font-family="Helvetica,Arial,sans-serif" font-size="26" font-weight="800" fill="#fff">Miel</text>
 </svg>`
 };
-
-// يحوّل نص SVG إلى رابط صورة صالح لعنصر <img> (بدون أي ترميز يدوي)
 const _svgUrlCache = {};
 function svgUrl(key) {
     if (_svgUrlCache[key]) return _svgUrlCache[key];
@@ -290,11 +284,6 @@ function svgUrl(key) {
     _svgUrlCache[key] = url;
     return url;
 }
-
-// ==========================================
-// وكالة نورمال الإبداعية - النظام الكامل والمنظم (5 أقسام مع الترجمة الفورية)
-// ==========================================
-
 const servicesData = {
     'Marketing': {
         titleAr: 'نورمال للتسويق',
@@ -476,19 +465,6 @@ const servicesData = {
         ]
     },
 };
-
-// ==========================================
-// بيانات آراء العملاء (تحكم كامل: أضف/عدّل/احذف أي تقييم من هنا مباشرة)
-// ⚠️ هذه بيانات تجريبية/نموذجية فقط — استبدلها بتقييمات عملائك الحقيقية قبل النشر.
-// نظرًا لأن الموقع ثابت (Static) بدون قاعدة بيانات، فإن أبسط وأدق طريقة للتحكم بما
-// يظهر (بما في ذلك حذف أي تقييم سلبي) هي تعديل هذه القائمة مباشرة بدل نظام تعليقات حي.
-// ==========================================
-// ==========================================
-
-
-
-
-// إن رُفعت الصور/الفيديوهات خارج مجلداتها (مثل رفعها من الجوال) نبحث عنها في الجذر
 function flatFallback(el) {
     const s = el.getAttribute('src') || ''; if (!s || el.dataset.fb) return; el.dataset.fb = '1';
     const f = s.split('/').pop();
@@ -497,14 +473,11 @@ function flatFallback(el) {
 function assetUrl(p) { return (window.__ASSETS && window.__ASSETS[p]) || p; }
 let ownerMode = false;
 let portfolioFilter = 'all';
-
 function langKey() { return currentLang === 'ar' ? 'Ar' : (currentLang === 'en' ? 'En' : 'Fr'); }
-
 function setPortfolioFilter(cat) {
     portfolioFilter = cat;
     renderPortfolio();
 }
-
 function renderPortfolio() {
     const grid = document.getElementById('portfolioGrid');
     if (!grid) return;
@@ -512,12 +485,9 @@ function renderPortfolio() {
     const emptyText = { Ar: 'يُضاف مشروع قريبًا', En: 'Project coming soon', Fr: 'Projet à venir' }[L];
     const sampleLbl = { Ar: 'نموذج ببيانات وهمية', En: 'Sample · fictional data', Fr: 'Exemple · données fictives' }[L];
     const conceptLbl = { Ar: 'تصور تصميمي', En: 'Design concept', Fr: 'Concept' }[L];
-
     document.querySelectorAll('.filter-chip').forEach(c =>
         c.classList.toggle('active', c.getAttribute('data-cat') === portfolioFilter));
-
     grid.innerHTML = '';
-    // ترتيب العرض فقط (لا يغيّر البيانات): التسويق ثم الفيديو الإعلاني ثم البقية
     const rank = p => p.first ? -1 : (p.cat === 'Marketing' ? 0 : (p.video ? 1 : 2));
     const order = portfolioData.map((p, i) => i).sort((a, b) => rank(portfolioData[a]) - rank(portfolioData[b]) || a - b);
     let shown = 0;
@@ -550,11 +520,6 @@ function renderPortfolio() {
     }
     renderShowcase();
 }
-
-
-// ==========================================
-// شاشة العرض — أعمالنا على الشاشة (تُبنى من showcaseData)
-// ==========================================
 const NS = { i: 0, filter: 'all', paused: false, muted: true, t0: 0, el: null, built: false, vis: true, hover: false, slides: [], list: [] };
 const NS_ICON = {
     prev: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>', next: '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
@@ -567,9 +532,7 @@ const NS_LBL = {
     video: { Ar: 'فيديو', En: 'Video', Fr: 'Vidéo' }, image: { Ar: 'صورة', En: 'Photo', Fr: 'Photo' }, poster: { Ar: 'بوستر', En: 'Poster', Fr: 'Affiche' },
     all: { Ar: 'الكل', En: 'All', Fr: 'Tout' }
 };
-
 function nsList() { return (typeof showcaseData === 'undefined' ? [] : showcaseData).filter(s => NS.filter === 'all' || s.cat === NS.filter); }
-
 function nsBuildSlides() {
     const stage = document.getElementById('nsStage'), th = document.getElementById('nsThumbs');
     stage.innerHTML = ''; th.innerHTML = ''; NS.slides = [];
@@ -591,7 +554,6 @@ function nsBuildSlides() {
         b.onclick = () => nsGo(k); th.appendChild(b);
     });
 }
-
 function nsLabels() {
     const L = langKey(), rtl = currentLang === 'ar';
     const tabs = document.getElementById('nsTabs'); tabs.innerHTML = '';
@@ -606,7 +568,6 @@ function nsLabels() {
     document.getElementById('nsL').setAttribute('aria-label', rtl ? 'Next' : 'Previous'); document.getElementById('nsR').setAttribute('aria-label', rtl ? 'Previous' : 'Next');
     nsRender();
 }
-
 function nsRender() {
     const L = langKey(), cur = NS.slides[NS.i]; if (!cur) return;
     const s = cur.s;
@@ -627,12 +588,10 @@ function nsRender() {
     document.getElementById('nsPlay').innerHTML = NS.paused ? NS_ICON.play : NS_ICON.pause;
     document.getElementById('nsFull').innerHTML = NS_ICON.full;
 }
-
 function nsGo(n) {
     const len = NS.list.length; if (!len) return;
     NS.i = (n + len) % len; NS.t0 = performance.now(); nsRender();
 }
-
 function renderShowcase() {
     const root = document.getElementById('nshow'); if (!root || typeof showcaseData === 'undefined') return;
     if (!NS.built) {
@@ -666,102 +625,80 @@ function renderShowcase() {
     }
     if (NS.lang !== currentLang) { NS.lang = currentLang; nsLabels(); }
 }
-
-// ==========================================
-// الوضع الصباحي / الليلي (يُحفظ اختيار الزائر)
-// ==========================================
 function toggleTheme() {
     const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
 }
-
 let currentCategory = null;
 let subFilter = 'all';
 let subFilterCat = null;
 let currentLang = 'ar';
-
 function toggleLangMenu(event) {
     event.stopPropagation();
     document.querySelector('.lang-selector').classList.toggle('open');
 }
-
 document.addEventListener('click', function() {
     const selector = document.querySelector('.lang-selector');
     if (selector && selector.classList.contains('open')) {
         selector.classList.remove('open');
     }
 });
-
 function selectLanguage(lang) {
     if (currentLang === lang) return;
     currentLang = lang;
-
     const langNames = { 'ar': 'العربية', 'en': 'English', 'fr': 'Français' };
     document.getElementById('currentLangText').innerText = langNames[lang];
-
     document.querySelectorAll('.lang-option').forEach(btn => {
         if (btn.getAttribute('data-lang') === lang) btn.classList.add('active');
         else btn.classList.remove('active');
     });
-
     document.querySelectorAll('[data-ar]').forEach(el => {
         if (currentLang === 'ar') el.innerText = el.getAttribute('data-ar');
         else if (currentLang === 'en') el.innerText = el.getAttribute('data-en');
         else if (currentLang === 'fr') el.innerText = el.getAttribute('data-fr');
     });
-
     document.querySelectorAll('[data-ar-placeholder]').forEach(input => {
         if (currentLang === 'ar') input.placeholder = input.getAttribute('data-ar-placeholder');
         else if (currentLang === 'en') input.placeholder = input.getAttribute('data-en-placeholder');
         else if (currentLang === 'fr') input.placeholder = input.getAttribute('data-fr-placeholder');
     });
-
     document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.setAttribute('lang', currentLang);
     document.title = { ar: 'Normal Marketing SA | نورمال للتسويق', en: 'Normal Marketing SA', fr: 'Normal Marketing SA' }[currentLang];
     document.querySelectorAll('.modal-lang-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-lang') === currentLang));
     try { localStorage.setItem('lang', currentLang); } catch (e) {}
-
     if (document.getElementById('modal').style.display === 'flex' && currentCategory) {
         openModal(currentCategory);
     }
-
     renderTestimonials();
     renderPortfolio();
     renderMarquee();
 }
-
 function openModal(category) {
     currentCategory = category;
     const data = servicesData[category];
     if (!data) return;
-
     const modal = document.getElementById('modal');
     const modalTitle = document.getElementById('modalTitle');
     const modalImg = document.getElementById('modalWorkSample');
     const container = document.getElementById('subServicesContainer');
-    
     modalTitle.innerText = currentLang === 'ar' ? data.titleAr : (currentLang === 'en' ? data.titleEn : data.titleFr);
     const sample = portfolioData.find(p => p.cat === category && (p.img || p.svgKey));
     const sampleBox = modalImg.parentElement;
     if (sample) { modalImg.src = sample.svgKey ? svgUrl(sample.svgKey) : assetUrl(sample.img); sampleBox.style.display = 'block'; }
     else { modalImg.removeAttribute('src'); sampleBox.style.display = 'none'; }
-
     if (subFilterCat !== category) { subFilter = 'all'; subFilterCat = category; }
     const filters = document.getElementById('subServicesFilters');
     const L2 = currentLang === 'ar' ? 'ar' : (currentLang === 'en' ? 'en' : 'fr');
     const allLabel = { ar: 'الكل', en: 'All', fr: 'Tout' }[L2];
-
     function renderItems() {
         container.innerHTML = '';
         data.items.filter(it => subFilter === 'all' || it.g === subFilter).forEach(item => {
             const btn = document.createElement('div');
             btn.className = 'sub-service-item';
-
             let itemName = item.ar;
             let priceTag = `(تبدأ من ${item.price} ر.س)`;
-
             if (currentLang === 'en') {
                 itemName = item.en;
                 priceTag = `(From ${item.price} SAR)`;
@@ -769,20 +706,16 @@ function openModal(category) {
                 itemName = item.fr || item.en;
                 priceTag = `(À partir de ${item.price} SAR)`;
             }
-
             btn.innerHTML = `<span>${itemName}</span><span class="service-price-tag">${priceTag}</span>`;
-
             btn.onclick = function() {
                 document.querySelectorAll('.sub-service-item').forEach(el => el.classList.remove('selected-item'));
                 btn.classList.add('selected-item');
                 document.getElementById('serviceName').value = `${itemName} - [${priceTag}]`;
             };
-
             container.appendChild(btn);
         });
         container.scrollTop = 0;
     }
-
     function renderFilters() {
         if (!filters) return;
         filters.innerHTML = '';
@@ -798,22 +731,17 @@ function openModal(category) {
             filters.appendChild(chip);
         });
     }
-
     renderFilters();
     renderItems();
-
     modal.style.display = 'flex';
     document.body.style.overflow = 'hidden';
 }
-
 function closeModal() {
     subFilterCat = null;
     document.getElementById('modal').style.display = 'none';
     document.body.style.overflow = 'auto';
     document.getElementById('requestForm').reset();
 }
-
-// فتح مشروع من المعرض (يدعم العربية والإنجليزية والفرنسية)
 function openPortfolioItem(index) {
     const p = portfolioData[index];
     const lightbox = document.getElementById('portfolioLightbox');
@@ -848,7 +776,6 @@ function openPortfolioItem(index) {
     lightbox.style.display = 'flex';
     document.body.style.overflow = 'hidden';
 }
-
 function closePortfolioLightbox(event) {
     const lightbox = document.getElementById('portfolioLightbox');
     const vid = document.getElementById('lightboxVideo');
@@ -858,14 +785,11 @@ function closePortfolioLightbox(event) {
         document.body.style.overflow = 'auto';
     }
 }
-
-// عرض تقييمات العملاء — يعيد الرسم عند تبديل اللغة
 function renderTestimonials() {
     const grid = document.getElementById('testimonialsGrid');
     if (!grid) return;
     const section = document.getElementById('testimonials-section');
     if (section) section.style.display = '';
-
     grid.innerHTML = '';
     let pend = []; try { pend = JSON.parse(localStorage.getItem('pendingReviews') || '[]'); } catch (e) {}
     testimonialsData.concat(pend).forEach(t => {
@@ -875,7 +799,6 @@ function renderTestimonials() {
         const rt = Math.max(0, Math.min(5, parseInt(t.rating, 10) || 0));
         const stars = rt ? '★'.repeat(rt) + '☆'.repeat(5 - rt) : '';
         const sampleLbl = { Ar: 'مثال توضيحي', En: 'Sample', Fr: 'Exemple' }[langKey()];
-
         const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         const card = document.createElement('div');
         card.className = 'testimonial-card';
@@ -893,24 +816,18 @@ function renderTestimonials() {
         grid.appendChild(card);
     });
 }
-
 function sendViaWhatsApp() {
     const service = document.getElementById('serviceName').value;
     const name = document.getElementById('clientName').value || (currentLang === 'ar' ? 'عميل جديد' : 'New Client');
     const details = document.getElementById('orderDetails').value;
-
     if (!service) {
         alert(currentLang === 'ar' ? 'يرجى اختيار إحدى الخدمات الفرعية أولاً' : (currentLang === 'en' ? 'Please select a sub-service first' : 'Veuillez d\'abord sélectionner un service'));
         return;
     }
-
     const phoneNumber = "966543262920";
     const message = `مرحباً نورمال للتسويق 👋%0A%0A*طلب خدمة جديد / New Order:*%0A• *الخدمة والسعر:* ${encodeURIComponent(service)}%0A• *الاسم:* ${encodeURIComponent(name)}%0A• *التفاصيل:* ${encodeURIComponent(details)}`;
-    
     window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
 }
-
-// تهيئة عند تحميل الصفحة
 document.addEventListener('DOMContentLoaded', function() {
     try { const sl = localStorage.getItem('lang'); if (sl && sl !== 'ar') selectLanguage(sl); } catch (e) {}
     renderMarquee();
@@ -919,8 +836,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const yearEl = document.getElementById('footerYear');
     if (yearEl) yearEl.innerText = new Date().getFullYear();
 });
-
-// شريط أسماء الأقسام المتحرك
 function renderMarquee() {
     const t = document.getElementById('marqueeTrack');
     if (!t) return;
@@ -932,8 +847,6 @@ function renderMarquee() {
             names.forEach(n => out += `<span class="mq-item"><img src="logo-mark.png" alt="" class="light-only"><img src="logo-mark-dark.png" alt="" class="dark-only">${n}</span>`);
     t.innerHTML = out;
 }
-
-// توهج البطاقات يتبع المؤشر + شريط تقدم التمرير
 document.addEventListener('mousemove', function(e) {
     const el = e.target.closest && e.target.closest('.card, .portfolio-card, .testimonial-card');
     if (!el) return;
@@ -946,10 +859,6 @@ window.addEventListener('scroll', function() {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     if (bar && max > 0) bar.style.width = (window.scrollY / max * 100) + '%';
 }, { passive: true });
-
-// ==========================================
-// شاركنا رأيك — يصلك الرأي على بريدك (Formspree) وأنت تقرر إضافته أو لا
-// ==========================================
 function openReviewModal() { document.getElementById('reviewMsg').innerText = ''; document.getElementById('reviewModal').style.display = 'flex'; document.body.style.overflow = 'hidden'; }
 function closeReviewModal() { document.getElementById('reviewModal').style.display = 'none'; document.body.style.overflow = 'auto'; }
 async function submitReview(e) {
@@ -964,9 +873,6 @@ async function submitReview(e) {
         msg.innerText = t[1]; addPendingReview({ nameAr: f.rName.value, nameEn: f.rName.value, nameFr: f.rName.value, roleAr: f.rRole.value, roleEn: f.rRole.value, roleFr: f.rRole.value, rating: +f.rRating.value, textAr: f.rComment.value, textEn: f.rComment.value, textFr: f.rComment.value, pending: true }); f.reset(); setTimeout(closeReviewModal, 2600);
     } catch (err) { msg.innerText = t[2]; }
 }
-
-
-// ===== شريط التنقل السفلي: واتساب جاهز الرسالة + تمييز القسم الحالي =====
 function openWa(kind) {
     const m = {
         consult: { ar: 'مرحباً نورمال للتسويق، أرغب بحجز استشارة.', en: 'Hello Normal Marketing SA, I would like to book a consultation.', fr: 'Bonjour Normal Marketing SA, je souhaite réserver une consultation.' },
@@ -991,9 +897,6 @@ function openWa(kind) {
     window.addEventListener('scroll', spy, { passive: true });
     window.addEventListener('load', spy);
 })();
-
-
-// ===== إحصائيات حركية: عدّاد + حلقات تمتلئ عند ظهور القسم =====
 (function () {
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function run(card) {
@@ -1019,9 +922,6 @@ function openWa(kind) {
         cards.forEach(c => io.observe(c));
     });
 })();
-
-
-// ===== إحصائيات (تصميم ب): عدّاد + منحنى يُرسم + أشرطة متدرجة =====
 (function () {
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function countUp(el, dur) {
@@ -1054,9 +954,6 @@ function openWa(kind) {
         io.observe(panel);
     });
 })();
-
-
-// بعد الوصول إلى 1,000 يستمر الرقم بالارتفاع تدريجيًا دون توقف (حركة عرض فقط)
 function liveTick(el) {
     let v = parseInt(el.textContent.replace(/,/g, ''), 10) || 1000;
     (function loop() {
@@ -1066,12 +963,6 @@ function liveTick(el) {
         setTimeout(loop, 1100 + Math.random() * 1900);
     })();
 }
-
-// =====================================================================
-// لوحة المالك — تظهر فقط عند فتح الموقع بالرابط: ...#owner
-// التعديلات هنا تظهر لك أنت فقط؛ لتثبيتها للجميع: انسخ ملف works.js الناتج والصقه في GitHub.
-// الأمان الحقيقي: لا يستطيع أحد تغيير الموقع العام إلا من يملك صلاحية الكتابة على المستودع.
-// =====================================================================
 (function () {
     const CATS = { Marketing: 'تسويق', Office: 'أوفيس', Studio: 'ستوديو', Art: 'آرت', Digital: 'ديجيتال', Print: 'برينت' };
     let panel = null;
@@ -1137,26 +1028,16 @@ function liveTick(el) {
     document.addEventListener('DOMContentLoaded', check);
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { const lb = document.getElementById('portfolioLightbox'); if (lb && lb.style.display === 'flex') closePortfolioLightbox(); } });
 })();
-
-
-// ظهور خطوات «كيف نعمل»
 (function () {
     const steps = document.querySelectorAll('.pstep');
     if (!('IntersectionObserver' in window)) { steps.forEach(x => x.classList.add('in')); return; }
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.2 });
     steps.forEach(x => io.observe(x));
 })();
-
-
-// رأي الزائر يظهر له فورًا (على جهازه) وبوسم «قيد المراجعة»، ويصلك على بريدك لتعتمده للجميع من لوحة المالك
 function addPendingReview(r) {
   try { const a = JSON.parse(localStorage.getItem('pendingReviews') || '[]'); a.push(r); localStorage.setItem('pendingReviews', JSON.stringify(a.slice(-5))); } catch (e) {}
   renderTestimonials();
 }
-
-
-
-
 /* الصعود إلى أعلى الصفحة بضغطة واحدة على شعار نورمال (نحو ثانية واحدة) */
 (function () {
     function toTop() {
@@ -1179,8 +1060,6 @@ function addPendingReview(r) {
         el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toTop(); } });
     });
 })();
-
-
 /* Hero: the hand taps the logo -> the hero lights up; the hand returns every minute */
 (function () {
     const scene = document.getElementById('heroScene'), hero = document.getElementById('heroSection');
