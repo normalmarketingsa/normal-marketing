@@ -549,7 +549,7 @@ function nsBuildSlides() {
             media.addEventListener('click', () => { media.paused ? media.play().catch(() => {}) : media.pause(); });
         } else { media = document.createElement('img'); media.loading = k < 3 ? 'eager' : 'lazy'; media.decoding = 'async'; media.src = cover; media.alt = ''; }
         el.appendChild(media); stage.appendChild(el); NS.slides.push({ el, media, s });
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'ns-th';
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'ns-th'; b.setAttribute('aria-label', (document.documentElement.lang === 'ar' ? 'عرض العمل ' : 'View work ') + (k + 1));
         b.innerHTML = '<img src="' + cover + '" alt="" loading="lazy">' + (s.type === 'video' ? '<i></i>' : '');
         b.onclick = () => nsGo(k); th.appendChild(b);
     });

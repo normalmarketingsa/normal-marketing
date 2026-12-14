@@ -1291,7 +1291,7 @@ body, .brand-badge, .stat-number, .footer-brand, .p-badge, .logo-main, .logo-sub
 }
 .sub-services-grid::-webkit-scrollbar-thumb:hover { background: var(--normal-light-blue); background-clip: padding-box; }
 .hero-section .hero-scene { width: 100%; }
-.hs { position: relative; width: 100%; aspect-ratio: 840 / 740; direction: ltr; isolation: isolate; cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
+.hs { position: relative; width: 100%; aspect-ratio: 840 / 740; contain: layout; direction: ltr; isolation: isolate; cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
 .hs > * { position: absolute; pointer-events: none; }
 .hs img { display: block; width: 100%; height: auto; }
 .hs-glow { inset: 0 -4% -6% -4%; background: radial-gradient(closest-side at 48% 62%, rgba(43,143,224,.55), rgba(30,100,170,.2) 58%, transparent 80%); z-index: 0; }
