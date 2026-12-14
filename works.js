@@ -80,12 +80,12 @@ const portfolioData = [
     { cat: 'Studio', img: 'images/studio-promo.webp', video: 'videos/studio-promo.mp4',
       titleAr: "فيديو إعلاني لفعالية", titleEn: "Event Promo Video", titleFr: "Vidéo promotionnelle d’événement",
       descAr: "مونتاج إعلاني بإيقاع سريع يعرض أجواء الحدث، بعرض عمودي مناسب للجوال", descEn: "A fast-paced promo edit showing the event atmosphere, in vertical format for mobile", descFr: "Un montage promo rythmé de l’événement, au format vertical pour mobile" },
-    { cat: 'Digital', img: 'images/digital-site-home.webp',
-      titleAr: "موقع شركة لوجستية عصري", titleEn: "Modern Logistics Company Website", titleFr: "Site moderne d’entreprise logistique",
-      descAr: "واجهة رئيسية بتصميم داكن عصري وتتبع شحنات، تعمل على الكمبيوتر والجوال", descEn: "A modern dark homepage with shipment tracking, responsive on desktop and mobile", descFr: "Une page d’accueil sombre et moderne avec suivi d’expédition, responsive" },
-    { cat: 'Digital', img: 'images/digital-site-pages.webp',
-      titleAr: "صفحات الخدمات وتتبع الشحنات", titleEn: "Services & Shipment Tracking Pages", titleFr: "Pages services et suivi d’expédition",
-      descAr: "صفحة خدمات بشبكة بطاقات وصفحة تتبع بخريطة ومراحل الشحنة", descEn: "A services page with a card grid and a tracking page with map and shipment stages", descFr: "Une page services en grille et une page de suivi avec carte et étapes" }
+    { cat: 'Digital', img: 'images/digital-site-normal.webp',
+      titleAr: "موقع نورمال للتسويق", titleEn: "Normal Marketing Website", titleFr: "Site Normal Marketing",
+      descAr: "واجهة داكنة بهوية نورمال تعمل بسلاسة على الكمبيوتر والجوال", descEn: "A dark homepage in Normal's identity, running smoothly on desktop and mobile", descFr: "Une page d’accueil sombre à l’identité Normal, fluide sur ordinateur et mobile" },
+    { cat: 'Digital', img: 'images/digital-site-normal-pages.webp',
+      titleAr: "صفحات الخدمات والأعمال", titleEn: "Services & Works Pages", titleFr: "Pages services et réalisations",
+      descAr: "أقسام الخدمات في بطاقات واضحة ومعرض أعمال من مشاريع حقيقية", descEn: "Service divisions in clear cards and a works gallery of real projects", descFr: "Les pôles de services en cartes claires et une galerie de vraies réalisations" }
 ];
 const testimonialsData = [
   {
