@@ -826,7 +826,7 @@ function sendViaWhatsApp() {
     }
     const phoneNumber = "966543262920";
     const message = `مرحباً نورمال للتسويق 👋%0A%0A*طلب خدمة جديد / New Order:*%0A• *الخدمة والسعر:* ${encodeURIComponent(service)}%0A• *الاسم:* ${encodeURIComponent(name)}%0A• *التفاصيل:* ${encodeURIComponent(details)}`;
-    window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+    window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank', 'noopener,noreferrer');
 }
 document.addEventListener('DOMContentLoaded', function() {
     try { const sl = localStorage.getItem('lang'); if (sl && sl !== 'ar') selectLanguage(sl); } catch (e) {}
@@ -868,7 +868,7 @@ async function submitReview(e) {
     msg.innerText = t[0];
     try {
         const res = await fetch('https://formspree.io/f/xykvqjek', { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-            body: JSON.stringify({ Type: 'Customer review', Name: f.rName.value, Role: f.rRole.value, Rating: f.rRating.value, Comment: f.rComment.value }) });
+            body: JSON.stringify({ _gotcha: '', Type: 'Customer review', Name: f.rName.value, Role: f.rRole.value, Rating: f.rRating.value, Comment: f.rComment.value }) });
         if (!res.ok) throw new Error('bad');
         msg.innerText = t[1]; addPendingReview({ nameAr: f.rName.value, nameEn: f.rName.value, nameFr: f.rName.value, roleAr: f.rRole.value, roleEn: f.rRole.value, roleFr: f.rRole.value, rating: +f.rRating.value, textAr: f.rComment.value, textEn: f.rComment.value, textFr: f.rComment.value, pending: true }); f.reset(); setTimeout(closeReviewModal, 2600);
     } catch (err) { msg.innerText = t[2]; }
@@ -878,7 +878,7 @@ function openWa(kind) {
         consult: { ar: 'مرحباً نورمال للتسويق، أرغب بحجز استشارة.', en: 'Hello Normal Marketing SA, I would like to book a consultation.', fr: 'Bonjour Normal Marketing SA, je souhaite réserver une consultation.' },
         support: { ar: 'مرحباً نورمال للتسويق، أحتاج مساعدة من خدمة العملاء.', en: 'Hello Normal Marketing SA, I need help from customer support.', fr: 'Bonjour Normal Marketing SA, j’ai besoin d’aide du service client.' }
     };
-    window.open('https://wa.me/966543262920?text=' + encodeURIComponent(m[kind][currentLang]), '_blank');
+    window.open('https://wa.me/966543262920?text=' + encodeURIComponent(m[kind][currentLang]), '_blank', 'noopener,noreferrer');
 }
 (function () {
     const map = [['home', null], ['work', 'portfolio-gallery'], ['grid', 'services-section']];
@@ -963,71 +963,6 @@ function liveTick(el) {
         setTimeout(loop, 1100 + Math.random() * 1900);
     })();
 }
-(function () {
-    const CATS = { Marketing: 'تسويق', Office: 'أوفيس', Studio: 'ستوديو', Art: 'آرت', Digital: 'ديجيتال', Print: 'برينت' };
-    let panel = null;
-    function el(tag, props, kids) {
-        const e = document.createElement(tag);
-        Object.keys(props || {}).forEach(k => { if (k === 'text') e.textContent = props[k]; else if (k === 'class') e.className = props[k]; else if (k.startsWith('on')) e[k] = props[k]; else e[k] = props[k]; });
-        (kids || []).forEach(c => e.appendChild(c)); return e;
-    }
-    function field(label, obj, key, rtl) {
-        const inp = el('input', { type: 'text', value: obj[key] || '', dir: rtl ? 'rtl' : 'ltr', placeholder: label });
-        inp.oninput = () => { obj[key] = inp.value; renderPortfolio(); };
-        return el('label', { class: 'op-f' }, [el('span', { text: label }), inp]);
-    }
-    function toFile() {
-        return '// ملف الأعمال والآراء — يُنشأ من لوحة المالك\n// hidden: true = إخفاء العمل دون حذفه\nconst portfolioData = ' + JSON.stringify(portfolioData, null, 2) + ';\n\n// آراء العملاء الحقيقيين فقط (بإذنهم)\nconst testimonialsData = ' + JSON.stringify(testimonialsData, null, 2) + ';\n';
-    }
-    function copyText(t, btn) {
-        const done = () => { const o = btn.textContent; btn.textContent = 'تم النسخ ✓'; setTimeout(() => btn.textContent = o, 1800); };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, () => fallback());
-        else fallback();
-        function fallback() { const ta = el('textarea', { value: t }); document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} ta.remove(); }
-    }
-    function move(i, d) { const k = i + d; if (k < 0 || k >= portfolioData.length) return; const t = portfolioData[i]; portfolioData[i] = portfolioData[k]; portfolioData[k] = t; build(); renderPortfolio(); }
-    function row(w, i) {
-        const thumb = el('img', { src: assetUrl(w.img), alt: '' });
-        const title = el('input', { type: 'text', value: w.titleAr || '', class: 'op-title' }); title.oninput = () => { w.titleAr = title.value; renderPortfolio(); };
-        const cat = el('select', {}, Object.keys(CATS).map(k => { const o = el('option', { value: k, text: CATS[k] }); if (w.cat === k) o.selected = true; return o; })); cat.onchange = () => { w.cat = cat.value; renderPortfolio(); };
-        const hid = el('input', { type: 'checkbox' }); hid.checked = !!w.hidden; hid.onchange = () => { w.hidden = hid.checked; build(); renderPortfolio(); };
-        const det = el('div', { class: 'op-det', style: 'display:none' }, [
-            field('العنوان بالإنجليزي', w, 'titleEn'), field('العنوان بالفرنسي', w, 'titleFr'),
-            field('الوصف بالعربي', w, 'descAr', true), field('الوصف بالإنجليزي', w, 'descEn'), field('الوصف بالفرنسي', w, 'descFr'),
-            field('مسار الغلاف (images/...)', w, 'img'), field('مسار الفيديو (videos/...) — اتركه فارغًا للصور', w, 'video')]);
-        const edit = el('button', { text: '✎ تفاصيل', onclick: () => { det.style.display = det.style.display === 'none' ? 'grid' : 'none'; } });
-        const del = el('button', { text: '🗑 حذف', class: 'op-del', onclick: () => { if (confirm('حذف «' + (w.titleAr || 'هذا العمل') + '» نهائيًا من القائمة؟ (يمكنك بدل الحذف أن تخفيه)')) { portfolioData.splice(i, 1); build(); renderPortfolio(); } } });
-        return el('div', { class: 'op-row' + (w.hidden ? ' is-hidden' : '') }, [
-            el('div', { class: 'op-main' }, [thumb, title, cat, el('label', { class: 'op-hid' }, [hid, el('span', { text: 'مخفي' })]),
-                el('button', { text: '↑', onclick: () => move(i, -1) }), el('button', { text: '↓', onclick: () => move(i, 1) }), edit, del]), det]);
-    }
-    function trow(t, i) {
-        const f = (k, ph, ta) => { const x = el(ta ? 'textarea' : 'input', ta ? { class: 'op-ta', placeholder: ph, value: t[k] || '' } : { type: 'text', placeholder: ph, value: t[k] || '' }); x.oninput = () => { t[k] = x.value; renderTestimonials(); }; return x; };
-        const rate = el('select', {}, [5, 4, 3, 2, 1].map(n => { const o = el('option', { value: n, text: n + ' ★' }); if (t.rating === n) o.selected = true; return o; })); rate.onchange = () => { t.rating = +rate.value; renderTestimonials(); };
-        const del = el('button', { text: '🗑 حذف', class: 'op-del', onclick: () => { testimonialsData.splice(i, 1); build(); renderTestimonials(); } });
-        return el('div', { class: 'op-row' }, [el('div', { class: 'op-main' }, [f('nameAr', 'الاسم'), f('roleAr', 'النشاط / المسمى'), rate, del]), f('textAr', 'نص الرأي بالعربي', true), f('textEn', 'Review in English', true), f('textFr', 'Avis en français', true)]);
-    }
-    function build() {
-        if (panel) panel.remove();
-        const copyBtn = el('button', { class: 'op-primary', text: 'نسخ ملف works.js' }); copyBtn.onclick = () => copyText(toFile(), copyBtn);
-        const dl = el('button', { text: 'تنزيل works.js', onclick: () => { const a = el('a', { href: URL.createObjectURL(new Blob([toFile()], { type: 'text/javascript' })), download: 'works.js' }); document.body.appendChild(a); a.click(); a.remove(); } });
-        const add = el('button', { text: '＋ إضافة عمل', onclick: () => { portfolioData.unshift({ cat: 'Studio', img: 'images/new.webp', video: '', titleAr: 'عمل جديد', titleEn: 'New work', titleFr: 'Nouveau travail', descAr: '', descEn: '', descFr: '' }); build(); renderPortfolio(); } });
-        const close = el('button', { text: '✕ إغلاق', onclick: () => { ownerMode = false; panel.remove(); panel = null; history.replaceState(null, '', location.pathname + location.search); renderPortfolio(); } });
-        panel = el('div', { id: 'ownerPanel', class: 'owner-panel', dir: 'rtl' }, [el('div', { class: 'op-box' }, [
-            el('div', { class: 'op-head' }, [el('h3', { text: 'لوحة المالك — إدارة الأعمال' }), close]),
-            el('p', { class: 'op-note', text: 'عدّل أو أخفِ أو احذف أو رتّب أي عمل، وستراه يتغير في المعرض فورًا (عندك أنت فقط). ولتثبيت التغيير للجميع: اضغط «نسخ ملف works.js» ثم الصقه مكان محتوى works.js في GitHub واضغط Commit. هذا يستطيعه فقط من يملك صلاحية الكتابة على المستودع، وهو الذي يحمي موقعك.' }),
-            el('div', { class: 'op-bar' }, [add, copyBtn, dl]),
-            el('div', { class: 'op-list' }, portfolioData.map(row)),
-            el('h4', { class: 'op-sub', text: 'آراء العملاء (الحقيقية فقط وبإذنهم)' }),
-            el('div', { class: 'op-bar' }, [el('button', { text: '＋ إضافة رأي', onclick: () => { testimonialsData.push({ nameAr: '', roleAr: '', rating: 5, textAr: '', textEn: '', textFr: '' }); build(); renderTestimonials(); } })]),
-            el('div', { class: 'op-list' }, testimonialsData.map(trow))])]);
-        document.body.appendChild(panel);
-    }
-    function check() { if (location.hash === '#owner') { ownerMode = true; build(); renderPortfolio(); } }
-    window.addEventListener('hashchange', check);
-    document.addEventListener('DOMContentLoaded', check);
-    document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { const lb = document.getElementById('portfolioLightbox'); if (lb && lb.style.display === 'flex') closePortfolioLightbox(); } });
-})();
 (function () {
     const steps = document.querySelectorAll('.pstep');
     if (!('IntersectionObserver' in window)) { steps.forEach(x => x.classList.add('in')); return; }
